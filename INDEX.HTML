@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Event Registration</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+    }
+
+    .container {
+        width: 350px;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 25px;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        text-align: center;
+        color: white;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+        margin-bottom: 15px;
+    }
+
+    input {
+        width: 90%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        font-size: 14px;
+    }
+
+    input:focus {
+        box-shadow: 0 0 5px #fff;
+    }
+
+    button {
+        width: 95%;
+        padding: 12px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(45deg, #ff6a00, #ee0979);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        background: linear-gradient(45deg, #ee0979, #ff6a00);
+    }
+
+    #message {
+        margin-top: 10px;
+        color: #00ffcc;
+        font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🎉 Event Registration</h2>
+
+    <form id="form">
+        <input type="text" id="name" placeholder="👤 Enter Name" required>
+        <input type="email" id="email" placeholder="📧 Enter Email" required>
+        <input type="text" id="event" placeholder="🎟 Event Name" required>
+
+        <button type="submit">🚀 Register Now</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let event = document.getElementById("event").value;
+
+    if(name === "" || email === "" || event === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("registrations")) || [];
+    users.push({name, email, event});
+    localStorage.setItem("registrations", JSON.stringify(users));
+
+    document.getElementById("message").innerText = 
+        "✅ Registration Successful!";
+
+    document.getElementById("form").reset();
+});
+</script>
+
+</body>
+</html>
